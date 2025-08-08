@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Registration - The Foundation Montessori School</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff8f5;
+      color: #6b3a3a;
+      padding: 20px;
+    }
+    h1, h2 {
+      text-align: center;
+    }
+    h1 {
+      font-size: 2em;
+      color: #c7439e;
+    }
+    h2 {
+      font-size: 1.2em;
+      color: #963232;
+      margin-bottom: 25px;
+    }
+    form {
+      max-width: 750px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 30px;
+      border: 3px solid #c7439e;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    }
+    label {
+      display: block;
+      margin-top: 20px;
+      font-weight: bold;
+      color: #963232;
+    }
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+    button {
+      background-color: #c7439e;
+      color: white;
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      margin-top: 30px;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover {
+      background-color: #963232;
+    }
+    .footer-note {
+      text-align: center;
+      font-style: italic;
+      color: #aa2f2f;
+      margin-top: 20px;
+    }
+    .note-highlight {
+      font-weight: bold;
+      color: #c7439e;
+    }
+    .error {
+      color: red;
+      font-size: 0.9em;
+      margin-top: 5px;
+    }
+    .success-message {
+      text-align: center;
+      margin-top: 20px;
+      padding: 10px;
+      background: #e6ffe6;
+      color: #0b7b0b;
+      border: 1px solid #0b7b0b;
+      border-radius: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>The Foundation Montessori School</h1>
+  <h2>Student Registration Form (4th to 20th August)</h2>
+
+  <form id="registrationForm" method="POST" action="registration.php">
+    <label for="fullName">Full Name of Student:</label>
+    <input type="text" id="fullName" name="fullName" required />
+
+    <label for="gradeForm">Grade or Form:</label>
+    <select id="gradeForm" name="gradeForm" onchange="updateSubjects()" required>
+      <option value="">-- Select Grade or Form --</option>
+      <option value="G7">Grade 7</option>
+      <option value="G8">Grade 8</option>
+      <option value="G9">Grade 9</option>
+      <option value="F2">Form 2</option>
+      <option value="F3">Form 3</option>
+      <option value="F4">Form 4</option>
+    </select>
+
+    <label for="school">Name of School:</label>
+    <input type="text" id="school" name="school" required />
+
+    <label for="subjects">Subjects Needing Help:</label>
+    <select id="subjects" name="subjects" required>
+      <option value="">-- Select Subject --</option>
+    </select>
+
+    <label for="parentName">Parent/Guardian Name (Optional):</label>
+    <input type="text" id="parentName" name="parentName" />
+
+    <label for="contact">Phone Number:</label>
+    <input type="tel" id="contact" name="contact" pattern="[0-9]{10}" placeholder="0720XXXXXX" required />
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required />
+    <div id="emailError" class="error"></div>
+
+    <button type="submit">Submit Registration</button>
+  </form>
+
+  <div class="success-message" id="successMessage">
+    ✅ A confirmation email has been sent. Please verify your email to complete registration.
+  </div>
+
+  <div class="footer-note">
+    Charges: <span class="note-highlight">4,000 KES</span> for <strong>2½ weeks</strong><br />
+    Location: <strong>Joska</strong> | Dates: <strong>4th – 20th August</strong><br />
+    For inquiry contact: <strong>0720 331 985</strong><br />
+    <span class="note-highlight">Lunch will be served 🍽️</span>
+  </div>
+
+  <script>
+    const form = document.getElementById("registrationForm");
+    const emailInput = document.getElementById("email");
+    const emailError = document.getElementById("emailError");
+    const successMessage = document.getElementById("successMessage");
+
+    emailInput.addEventListener("input", function () {
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(emailInput.value)) {
+        emailError.textContent = "Please enter a valid email address.";
+      } else {
+        emailError.textContent = "";
+      }
+    });
+
+    function updateSubjects() {
+      const subjectsDropdown = document.getElementById("subjects");
+      const grade = document.getElementById("gradeForm").value;
+      subjectsDropdown.innerHTML = '<option value="">-- Select Subject --</option>';
+      const highschoolSubjects = ["English", "Mathematics", "Biology", "Chemistry", "Physics"];
+      const juniorSubjects = [
+        "English", "Kiswahili", "Mathematics", "Integrated Science", "Health Education",
+        "Pre-Technical and Pre-Career Education", "Social Studies", "Religious Education",
+        "Business Studies", "Agriculture", "Life Skills", "Sports and PE"
+      ];
+      const subjects = grade.startsWith("F") ? highschoolSubjects : juniorSubjects;
+      subjects.forEach(sub => {
+        const opt = document.createElement("option");
+        opt.value = sub;
+        opt.textContent = sub;
+        subjectsDropdown.appendChild(opt);
+      });
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (emailError.textContent !== "") return;
+
+      const formData = new FormData(form);
+      fetch("registration.php", {
+        method: "POST",
+        body: formData,
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          successMessage.style.display = "block";
+          form.reset();
+        } else {
+          alert("Error: " + data.message);
+        }
+      })
+      .catch(err => {
+        alert("An error occurred. Please try again.");
+        console.error("Fetch error:", err);
+      });
+    });
+  </script>
+
+</body>
+</html>

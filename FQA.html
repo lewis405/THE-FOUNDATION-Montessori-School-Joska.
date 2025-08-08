@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Tutoring Program</title>
+
+    <style>
+        :root {
+            --primary: #af0a6d;
+            --secondary: #4a154b;
+            --light: #fef6f9;
+            --dark: #333;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light);
+            color: var(--dark);
+        }
+
+        .faq-section {
+            padding: 80px 5%;
+            background-color: var(--light);
+        }
+
+        .faq-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .faq-title {
+            text-align: center;
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .faq-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+        }
+
+        .faq-list {
+            margin-top: 40px;
+        }
+
+        .faq-item {
+            background: white;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .faq-question {
+            padding: 20px 25px;
+            font-weight: 600;
+            cursor: pointer;
+            background: rgba(175, 10, 109, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--secondary);
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active .faq-question::after {
+            content: '-';
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            background: white;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            font-size: 1rem;
+            color: var(--dark);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 25px 25px;
+        }
+
+        .faq-answer ul {
+            padding-left: 20px;
+            margin: 15px 0;
+        }
+
+        .faq-answer li {
+            margin-bottom: 8px;
+        }
+
+        .faq-contact {
+            text-align: center;
+            margin-top: 60px;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .faq-question {
+                padding: 15px 20px;
+                font-size: 1rem;
+            }
+            .faq-item.active .faq-answer {
+                padding: 0 20px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<section class="faq-section" id="faq">
+    <div class="faq-container">
+        <h2 class="faq-title">Frequently Asked Questions</h2>
+
+        <div class="faq-list">
+            <div class="faq-item">
+                <div class="faq-question">What subjects are offered in the tutoring program?</div>
+                <div class="faq-answer">
+                    <p>Our program focuses on core sciences:</p>
+                    <ul>
+                        <li><strong>Mathematics</strong> - Comprehensive coverage of key concepts</li>
+                        <li><strong>Chemistry</strong> - Practical understanding of reactions</li>
+                        <li><strong>Physics</strong> - Fundamental principles through hands-on learning</li>
+                        <li><strong>Biology</strong> - In-depth exploration of biological systems</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">What are the program dates and fees?</div>
+                <div class="faq-answer">
+                    <p>The August Holiday Tutoring Program runs from <strong>4th to 20th August</strong> (2½ weeks intensive).</p>
+                    <p>The program fee is <strong>KSh 4,000 per student</strong>, which includes:</p>
+                    <ul>
+                        <li>All instructional materials</li>
+                        <li>Daily lunch</li>
+                        <li>Progress reports</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Which classes/forms is this program for?</div>
+                <div class="faq-answer">
+                    <p>We cater to students in:</p>
+                    <ul>
+                        <li><strong>Form 2</strong> (Class 7)</li>
+                        <li><strong>Form 3</strong> (Class 8)</li>
+                        <li><strong>Form 4</strong> (Class 9)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">What qualifications do your teachers have?</div>
+                <div class="faq-answer">
+                    <ul>
+                        <li>Certified professionals with TSC certification</li>
+                        <li>Minimum 10 years teaching experience</li>
+                        <li>Specialized in their subject areas</li>
+                        <li>Trained in modern teaching methodologies</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">What should my child bring to the program?</div>
+                <div class="faq-answer">
+                    <ul>
+                        <li>Writing materials (pens, pencils, notebooks)</li>
+                        <li>Scientific calculator for math and sciences</li>
+                        <li>Any textbooks they currently use</li>
+                        <li>Water bottle</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Updated contact info (no buttons) -->
+        <div class="faq-contact">
+            <h3>Still have questions?</h3>
+            <p><strong>Call or SMS:</strong> 0720 331 985</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.querySelectorAll('.faq-question').forEach(question => {
+        question.addEventListener('click', () => {
+            const item = question.parentElement;
+            const isActive = item.classList.contains('active');
+
+            document.querySelectorAll('.faq-item').forEach(i => {
+                i.classList.remove('active');
+            });
+
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
